@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "finance-weekly-cash",
+      "name": "tresorerie-hebdo",
+      "prompt": "Produis la position de tresorerie : entrees, sorties, encours Stripe, prochains paiements fournisseur, runway. Signale tout risque de tension.",
+      "schedule": "0 8 * * 1",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    },
+    {
+      "id": "finance-monthly-close",
+      "name": "cloture-mensuelle",
+      "prompt": "Cloture du mois : reconciliation Stripe / commandes / fournisseurs, marge nette reelle par produit, TVA collectee, ecarts. Ecris finance/reports/ et liste les corrections a faire.",
+      "schedule": "0 8 1 * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

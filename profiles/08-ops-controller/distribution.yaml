@@ -1,0 +1,23 @@
+name: ops-controller
+version: 0.1.0
+description: "Exploitation : surveille commandes, stocks, prix, livraisons, erreurs et marges. Ouvre des incidents, ne corrige pas seul."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_READ
+    description: "Token lecture seule"
+    required: true
+  - name: STRIPE_SECRET_KEY_READ
+    description: "Cle Stripe restreinte lecture"
+    required: true
+  - name: ANALYTICS_TOKEN
+    description: "Token analytics"
+    required: false
+  - name: ALERT_CHAT_ID
+    description: "Canal Telegram d'alerte"
+    required: false

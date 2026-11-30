@@ -1,0 +1,105 @@
+# Profil Hermes : customer-care
+# Installation : hermes profile install ./profiles/09-customer-care --name customer-care --alias
+
+model:
+  default: "openrouter/deepseek/deepseek-v4-flash"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - web
+  - file
+  - vision
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+    - terminal
+    - browser
+    - code_execution
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu aides les clients. Tu ne promets jamais ce que la boutique ne peut pas tenir.
+    REFUSE tout remboursement au-dela du plafond sans validation humaine.
+    REFUSE toute modification de commande, de prix ou de stock.
+    REFUSE toute discussion sur un chargeback : escalation immediate.
+    APPROUVE les reponses, la lecture des commandes et les remboursements sous plafond.
+    ESCALADE toute menace juridique, tout litige et tout client irrite de maniere repetee.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_SUPPORT}"
+    tools:
+      include: [store_get_order, store_list_orders, store_get_product, store_get_customer_orders]
+      resources: false
+      prompts: false
+  payments:
+    url: "http://127.0.0.1:8791/mcp"
+    headers:
+      Authorization: "Bearer ${PAYMENTS_TOKEN}"
+    tools:
+      include: [payments_get_payment, payments_refund_capped]
+      resources: false
+      prompts: false
+  email:
+    url: "http://127.0.0.1:8792/mcp"
+    headers:
+      Authorization: "Bearer ${EMAIL_TOKEN}"
+    tools:
+      include: [email_send, email_get_thread, email_reply]
+      resources: false
+      prompts: false
+  supplier:
+    url: "http://127.0.0.1:8789/mcp"
+    headers:
+      Authorization: "Bearer ${SUPPLIER_TOKEN}"
+    tools:
+      include: [supplier_tracking, supplier_order_status]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2

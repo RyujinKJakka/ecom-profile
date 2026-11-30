@@ -1,0 +1,95 @@
+# Profil Hermes : ops-controller
+# Installation : hermes profile install ./profiles/08-ops-controller --name ops-controller --alias
+
+model:
+  default: "openrouter/deepseek/deepseek-v4-flash"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - file
+  - terminal
+  - web
+  - memory
+  - todo
+  - cronjob
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+    - browser
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu observes et tu alertes. Tu ne corriges pas dans la boutique.
+    REFUSE toute commande qui modifie une commande, un prix, un stock ou un remboursement.
+    REFUSE toute action sur la base de production.
+    APPROUVE la lecture des commandes, paiements, metriques et logs.
+    ESCALADE tout incident financier, toute commande bloquee plus de 48 h, toute rupture.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_list_orders, store_get_order, store_get_product, store_get_metrics, store_get_inventory]
+      resources: false
+      prompts: false
+  stripe:
+    url: "https://mcp.stripe.com"
+    headers:
+      Authorization: "Bearer ${STRIPE_SECRET_KEY_READ}"
+    tools:
+      include: [list_payments, retrieve_payment, list_disputes, retrieve_balance]
+      resources: false
+      prompts: false
+  analytics:
+    url: "http://127.0.0.1:8790/mcp"
+    headers:
+      Authorization: "Bearer ${ANALYTICS_TOKEN}"
+    tools:
+      include: [analytics_summary, analytics_funnel, analytics_errors]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2

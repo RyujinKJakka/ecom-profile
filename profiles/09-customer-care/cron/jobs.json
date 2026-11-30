@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "care-unanswered",
+      "name": "tickets-sans-reponse",
+      "prompt": "Liste les tickets sans reponse depuis plus de 4 heures. Reponds ceux qui sont couverts par la politique, escalade les autres. Ecris le recap dans support/daily/.",
+      "schedule": "*/10 * * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

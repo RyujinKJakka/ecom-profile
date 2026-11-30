@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "growth-weekly-campaigns",
+      "name": "revue-campagnes",
+      "prompt": "Revue des campagnes : ROAS, CAC, contribution, creatives fatigues. Propose trois actions : couper, scaler, tester. Ne depasse jamais le plafond quotidien.",
+      "schedule": "0 10 * * 1",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

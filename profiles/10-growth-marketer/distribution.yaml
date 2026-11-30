@@ -1,0 +1,23 @@
+name: growth-marketer
+version: 0.1.0
+description: "Croissance : creatives, UGC, email, offres, scaling publicitaire. Plafond de budget et allegations verifiees."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: ANALYTICS_TOKEN
+    description: "Token analytics"
+    required: true
+  - name: ADS_TOKEN
+    description: "Token publicitaire avec plafond"
+    required: true
+  - name: ADS_DAILY_CAP_EUR
+    description: "Budget quotidien maximum"
+    required: true
+  - name: EMAIL_TOKEN
+    description: "Token email marketing"
+    required: false
+  - name: BRAND_VOICE_GUIDE
+    description: "Chemin du guide de marque"
+    required: false

@@ -1,0 +1,37 @@
+{
+  "jobs": [
+    {
+      "id": "ops-orders-watch",
+      "name": "surveillance-commandes",
+      "prompt": "Verifie les commandes des 24 dernieres heures : paiement sans commande, commande sans paiement, commande non transmise au fournisseur, tracking absent apres 7 jours. Ouvre un incident par anomalie.",
+      "schedule": "*/15 * * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    },
+    {
+      "id": "ops-hourly-errors",
+      "name": "erreurs-horaires",
+      "prompt": "Analyse les erreurs applicatives et les echecs de webhook de la derniere heure. Regroupe par cause. Alerte si une nouvelle cause apparait ou si le volume double.",
+      "schedule": "0 * * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    },
+    {
+      "id": "ops-daily-digest",
+      "name": "digest-quotidien",
+      "prompt": "Produis le digest : commandes, chiffre d'affaires, marge estimee, incidents ouverts, stocks sous seuil, prix fournisseur en hausse. Ecris reports/daily/ et livre le resume.",
+      "schedule": "0 7 * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

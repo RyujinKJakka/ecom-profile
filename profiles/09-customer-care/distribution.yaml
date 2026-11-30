@@ -1,0 +1,29 @@
+name: customer-care
+version: 0.1.0
+description: "Support client : WISMO, retours, remboursements plafonnes, litiges. Escalade les chargebacks et les cas sensibles."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_SUPPORT
+    description: "Token lecture commandes"
+    required: true
+  - name: PAYMENTS_TOKEN
+    description: "Token remboursement plafonne"
+    required: true
+  - name: EMAIL_TOKEN
+    description: "Token boite support"
+    required: true
+  - name: SUPPLIER_TOKEN
+    description: "Token tracking fournisseur"
+    required: false
+  - name: REFUND_CAP_EUR
+    description: "Plafond de remboursement automatique"
+    required: true
+  - name: SUPPORT_SIGNATURE
+    description: "Signature des reponses"
+    required: false

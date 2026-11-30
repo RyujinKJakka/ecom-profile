@@ -1,0 +1,26 @@
+name: finance-controller
+version: 0.1.0
+description: "Finance : TVA et IOSS, marges reelles, reconciliation Stripe/commandes/fournisseurs, tresorerie. Lecture seule."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_READ
+    description: "Token lecture seule"
+    required: true
+  - name: STRIPE_SECRET_KEY_READ
+    description: "Cle Stripe restreinte lecture"
+    required: true
+  - name: SUPPLIER_TOKEN
+    description: "Token couts fournisseur"
+    required: false
+  - name: VAT_RATES
+    description: "Taux de TVA par pays"
+    required: false
+  - name: IOSS_NUMBER
+    description: "Numero IOSS"
+    required: false

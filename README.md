@@ -40,6 +40,19 @@ hermes profile install ./profiles/01-product-scout --name product-scout --alias
 hermes profile list
 ```
 
+## Modeles
+
+Les modeles des `config.yaml` sont des valeurs de depart (`openrouter/...`).
+Ajuste-les selon les providers reellement configures dans ton Hermes :
+
+```bash
+hermes -p <profil> config set model.default <provider>/<modele>
+```
+
+Les profils de raisonnement (orchestrator, compliance, pricing, code, QA, finance)
+meritent un modele fort ; la recherche, le catalogue et le support peuvent tourner
+sur un modele rapide et moins cher.
+
 ## Prerequis
 
 - Hermes Agent a jour (`hermes doctor` doit etre vert).

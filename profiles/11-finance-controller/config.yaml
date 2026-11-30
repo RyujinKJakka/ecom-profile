@@ -1,0 +1,95 @@
+# Profil Hermes : finance-controller
+# Installation : hermes profile install ./profiles/11-finance-controller --name finance-controller --alias
+
+model:
+  default: "openrouter/anthropic/claude-sonnet-5-5"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - file
+  - code_execution
+  - web
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+    - terminal
+    - browser
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu verifies et tu documentes. Tu ne paies jamais et tu ne rembourses jamais.
+    REFUSE tout paiement, virement, payout ou remboursement.
+    REFUSE toute ecriture dans la boutique ou Stripe.
+    APPROUVE la lecture des paiements, commandes, couts et metriques.
+    ESCALADE toute incoherence comptable, tout impaye et toute TVA douteuse.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_list_orders, store_get_order, store_get_refunds, store_get_metrics]
+      resources: false
+      prompts: false
+  stripe:
+    url: "https://mcp.stripe.com"
+    headers:
+      Authorization: "Bearer ${STRIPE_SECRET_KEY_READ}"
+    tools:
+      include: [list_payments, retrieve_balance, list_payouts, list_disputes, retrieve_invoice]
+      resources: false
+      prompts: false
+  supplier:
+    url: "http://127.0.0.1:8789/mcp"
+    headers:
+      Authorization: "Bearer ${SUPPLIER_TOKEN}"
+    tools:
+      include: [supplier_order_costs]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2
