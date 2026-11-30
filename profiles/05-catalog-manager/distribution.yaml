@@ -1,0 +1,23 @@
+name: catalog-manager
+version: 0.1.0
+description: "Catalogue : transforme un produit approuve en fiche publiable (FR/IT/DE), normalise les medias, publie en draft puis en ligne apres QA."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_WRITE
+    description: "Token ecriture catalogue"
+    required: true
+  - name: SUPPLIER_TOKEN
+    description: "Token lecture fournisseur"
+    required: false
+  - name: MEDIA_BUCKET_URL
+    description: "Stockage medias"
+    required: false
+  - name: DEFAULT_LOCALES
+    description: "Langues a generer (fr,it,de)"
+    required: false

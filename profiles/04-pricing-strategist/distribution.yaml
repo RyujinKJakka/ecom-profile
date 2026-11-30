@@ -1,0 +1,29 @@
+name: pricing-strategist
+version: 0.1.0
+description: "Pricing : cout rendu, frais, TVA, marge plancher, prix psychologique. Propose un prix, ne le publie jamais."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_READ
+    description: "Token lecture seule"
+    required: true
+  - name: SUPPLIER_TOKEN
+    description: "Token lecture fournisseur"
+    required: false
+  - name: STRIPE_FEE_PCT
+    description: "Frais Stripe en pourcentage"
+    required: false
+  - name: STRIPE_FEE_FIXED_EUR
+    description: "Frais Stripe fixe par transaction"
+    required: false
+  - name: VAT_RATE_DEFAULT
+    description: "Taux de TVA par defaut"
+    required: false
+  - name: MARGIN_FLOOR_PCT
+    description: "Marge nette plancher"
+    required: false

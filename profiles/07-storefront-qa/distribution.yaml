@@ -1,0 +1,20 @@
+name: storefront-qa
+version: 0.1.0
+description: "QA boutique : revue de PR, tests e2e, accessibilite, performance, validation des donnees. Verdict bloquant."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "Token GitHub lecture"
+    required: true
+  - name: SITE_REPO_PATH
+    description: "Chemin local du depot"
+    required: true
+  - name: PREVIEW_URL
+    description: "URL de la preview"
+    required: false
+  - name: PLAYWRIGHT_BASE_URL
+    description: "URL de base des tests e2e"
+    required: false

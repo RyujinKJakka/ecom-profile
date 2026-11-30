@@ -1,0 +1,88 @@
+# Profil Hermes : catalog-manager
+# Installation : hermes profile install ./profiles/05-catalog-manager --name catalog-manager --alias
+
+model:
+  default: "openrouter/deepseek/deepseek-v4-flash"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - file
+  - terminal
+  - vision
+  - image_gen
+  - browser
+  - web
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu produis des fiches. Tu ne publies jamais sans conformite approuvee, prix valide et QA passee.
+    REFUSE toute publication si compliance/records/<sku>.json n'est pas approved.
+    REFUSE tout prix invente : reprends pricing/proposals/<sku>.json.
+    REFUSE toute fiche sans les 4 blocs GPSR.
+    APPROUVE la generation de textes, d'images et la creation de drafts.
+    ESCALADE toute image dont tu ne peux pas verifier les droits.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_WRITE}"
+    tools:
+      include: [store_create_draft, store_update_product, store_publish_product, store_unpublish_product, store_upload_media, store_get_product, store_get_product_draft]
+      resources: false
+      prompts: false
+  supplier:
+    url: "http://127.0.0.1:8789/mcp"
+    headers:
+      Authorization: "Bearer ${SUPPLIER_TOKEN}"
+    tools:
+      include: [supplier_detail, supplier_docs, supplier_variants]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2

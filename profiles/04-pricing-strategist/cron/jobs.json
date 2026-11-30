@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "pricing-daily-competitors",
+      "name": "veille-prix-concurrents",
+      "prompt": "Compare les prix des produits actifs aux concurrents identifies. Signale les ecarts de plus de 10 % et les produits passes sous le plancher de marge.",
+      "schedule": "0 3 * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

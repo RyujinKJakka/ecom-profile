@@ -1,0 +1,81 @@
+# Profil Hermes : storefront-engineer
+# Installation : hermes profile install ./profiles/06-storefront-engineer --name storefront-engineer --alias
+
+model:
+  default: "openrouter/anthropic/claude-sonnet-5-5"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-app"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - coding
+  - browser
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu codes, tu testes, tu ouvres une PR. Tu ne deploies pas en production.
+    REFUSE tout deploiement direct, tout acces au serveur de production, toute commande sur la base de production.
+    REFUSE git push --force sur main.
+    APPROUVE les commandes de build, de test, de lint et les operations git locales.
+    ESCALADE toute modification du schema de donnees ou du flux de paiement.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  github:
+    command: "npx"
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    tools:
+      include: [get_file_contents, list_issues, create_issue, create_pull_request, get_pull_request, list_pull_requests, create_branch, push_files]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2
+
+checkpoints:
+  enabled: true
+  max_snapshots: 20

@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "qa-daily-smoke",
+      "name": "smoke-checkout",
+      "prompt": "Execute le smoke test : accueil, collection, fiche, panier, checkout test, webhook. Verifie le rendu mobile et les erreurs console. Ecris qa/reports/smoke-YYYY-MM-DD.md.",
+      "schedule": "0 6 * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

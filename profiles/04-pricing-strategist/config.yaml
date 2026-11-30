@@ -1,0 +1,88 @@
+# Profil Hermes : pricing-strategist
+# Installation : hermes profile install ./profiles/04-pricing-strategist --name pricing-strategist --alias
+
+model:
+  default: "openrouter/anthropic/claude-sonnet-5-5"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - file
+  - code_execution
+  - web
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+    - terminal
+    - browser
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu calcules et tu proposes. Tu ne publies jamais un prix.
+    REFUSE toute commande qui modifie un prix dans la boutique.
+    REFUSE un prix sous le plancher de marge, meme si le concurrent est plus bas.
+    REFUSE une variation de plus de 10 % par jour sans validation humaine.
+    APPROUVE les calculs, la lecture des couts et la comparaison concurrentielle.
+    ESCALADE tout produit dont la marge nette est negative ou inconnue.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_get_product, store_get_costs, store_list_products]
+      resources: false
+      prompts: false
+  supplier:
+    url: "http://127.0.0.1:8789/mcp"
+    headers:
+      Authorization: "Bearer ${SUPPLIER_TOKEN}"
+    tools:
+      include: [supplier_freight, supplier_detail]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2

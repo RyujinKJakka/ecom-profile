@@ -1,0 +1,20 @@
+name: storefront-engineer
+version: 0.1.0
+description: "Ingenieur boutique : code Next.js et Stripe. Travaille en branche, livre une PR, ne deploie jamais en production."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: GITHUB_TOKEN
+    description: "Token GitHub avec acces au depot du site"
+    required: true
+  - name: SITE_REPO_PATH
+    description: "Chemin local du depot Next.js"
+    required: true
+  - name: PREVIEW_DEPLOY_HOOK
+    description: "Hook de deploiement preview"
+    required: false
+  - name: DATABASE_URL_DEV
+    description: "Base de developpement uniquement"
+    required: false

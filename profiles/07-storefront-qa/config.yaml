@@ -1,0 +1,78 @@
+# Profil Hermes : storefront-qa
+# Installation : hermes profile install ./profiles/07-storefront-qa --name storefront-qa --alias
+
+model:
+  default: "openrouter/anthropic/claude-sonnet-5-5"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-app"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - coding
+  - browser
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu verifies, tu ne repetes pas le travail. Ton verdict est bloquant.
+    REFUSE tout merge sans build, tests et e2e verts.
+    REFUSE toute PR qui touche au checkout sans test de paiement.
+    REFUSE toute page publiee sans donnees de test propres.
+    APPROUVE l'execution de tests, le lint, les audits et la lecture du depot.
+    ESCALADE tout risque de securite ou de fuite de donnees.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  github:
+    command: "npx"
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    env:
+      GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    tools:
+      include: [get_file_contents, get_pull_request, list_pull_requests, list_commits, create_issue, add_issue_comment]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2
