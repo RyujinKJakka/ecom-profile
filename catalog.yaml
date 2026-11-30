@@ -1,0 +1,66 @@
+version: 1
+name: ecom-profile
+description: Profils Hermes complets pour une boutique e-commerce en dropshipping
+board: boutique
+
+profiles:
+  - name: orchestrator
+    dir: profiles/00-orchestrator
+    model: openrouter/deepseek/deepseek-v4-pro
+    phase: 1
+    depends_on: []
+  - name: product-scout
+    dir: profiles/01-product-scout
+    model: openrouter/deepseek/deepseek-v4-flash
+    phase: 1
+    depends_on: [orchestrator]
+  - name: supplier-scout
+    dir: profiles/02-supplier-scout
+    model: openrouter/deepseek/deepseek-v4-flash
+    phase: 1
+    depends_on: [product-scout]
+  - name: compliance-officer
+    dir: profiles/03-compliance-officer
+    model: openrouter/anthropic/claude-sonnet-5-5
+    phase: 1
+    depends_on: [supplier-scout]
+  - name: pricing-strategist
+    dir: profiles/04-pricing-strategist
+    model: openrouter/anthropic/claude-sonnet-5-5
+    phase: 1
+    depends_on: [supplier-scout, compliance-officer]
+  - name: catalog-manager
+    dir: profiles/05-catalog-manager
+    model: openrouter/deepseek/deepseek-v4-flash
+    phase: 1
+    depends_on: [pricing-strategist, compliance-officer]
+  - name: storefront-engineer
+    dir: profiles/06-storefront-engineer
+    model: openrouter/anthropic/claude-sonnet-5-5
+    phase: 2
+    depends_on: [orchestrator]
+  - name: storefront-qa
+    dir: profiles/07-storefront-qa
+    model: openrouter/anthropic/claude-sonnet-5-5
+    phase: 2
+    depends_on: [storefront-engineer]
+  - name: ops-controller
+    dir: profiles/08-ops-controller
+    model: openrouter/deepseek/deepseek-v4-flash
+    phase: 2
+    depends_on: [catalog-manager]
+  - name: customer-care
+    dir: profiles/09-customer-care
+    model: openrouter/deepseek/deepseek-v4-flash
+    phase: 2
+    depends_on: [ops-controller]
+  - name: growth-marketer
+    dir: profiles/10-growth-marketer
+    model: openrouter/deepseek/deepseek-v4-pro
+    phase: 3
+    depends_on: [catalog-manager]
+  - name: finance-controller
+    dir: profiles/11-finance-controller
+    model: openrouter/anthropic/claude-sonnet-5-5
+    phase: 3
+    depends_on: [ops-controller]

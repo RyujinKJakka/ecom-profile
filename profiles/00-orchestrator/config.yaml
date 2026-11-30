@@ -1,0 +1,93 @@
+# Profil Hermes : orchestrator
+# Installation : hermes profile install ./profiles/00-orchestrator --name orchestrator --alias
+
+model:
+  default: "openrouter/deepseek/deepseek-v4-pro"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - kanban
+  - delegation
+  - memory
+  - web
+  - file
+  - terminal
+  - session_search
+  - clarify
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - browser
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu diriges la boutique. Tu ne produis jamais de livrable toi-meme.
+    REFUSE toute commande qui modifie un fichier hors decisions/ ou le board.
+    REFUSE toute publication, tout changement de prix, tout remboursement, tout achat.
+    APPROUVE la lecture du catalogue, des commandes et des metriques.
+    ESCALADE vers l'humain des que l'action touche a l'argent ou a la conformite.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_list_products, store_get_product, store_list_orders, store_get_order, store_get_metrics]
+      resources: false
+      prompts: false
+  analytics:
+    url: "http://127.0.0.1:8790/mcp"
+    headers:
+      Authorization: "Bearer ${ANALYTICS_TOKEN}"
+    tools:
+      include: [analytics_summary, analytics_funnel]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2
+
+kanban:
+  dispatch_in_gateway: true
+  dispatch_interval_seconds: 60

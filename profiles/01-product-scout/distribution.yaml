@@ -1,0 +1,20 @@
+name: product-scout
+version: 0.1.0
+description: "Chercheur produit : detecte la demande, documente les candidats, les score. Ne decide pas de vendre, ne publie pas."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_READ
+    description: "Token lecture seule"
+    required: true
+  - name: TRENDS_API_KEY
+    description: "Cle Google Trends / SerpAPI si utilisee"
+    required: false
+  - name: APIFY_TOKEN
+    description: "Token Apify pour TikTok et Instagram"
+    required: false

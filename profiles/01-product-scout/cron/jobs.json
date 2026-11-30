@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "scout-weekly-trends",
+      "name": "scan-tendances",
+      "prompt": "Scanne les tendances de la semaine sur les niches actives. Produis 5 candidats scores dans research/candidates/ avec preuves datees. Compare aux candidats deja rejetes pour ne pas les reproposer.",
+      "schedule": "0 6 * * 1",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

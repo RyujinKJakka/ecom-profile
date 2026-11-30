@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "orch-daily-brief",
+      "name": "brief-quotidien",
+      "prompt": "Produis le brief du jour : commandes de la veille, incidents ouverts, cartes bloquees, produits en surveillance, trois priorites. Ecris-le dans reports/daily/ et livre-le.",
+      "schedule": "30 8 * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    },
+    {
+      "id": "orch-weekly-review",
+      "name": "revue-hebdomadaire",
+      "prompt": "Revue hebdomadaire : marge par produit, CAC si disponible, taux de retour, incidents recurrents, qualite des fournisseurs. Propose trois decisions et cree les cartes associees.",
+      "schedule": "0 9 * * 1",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

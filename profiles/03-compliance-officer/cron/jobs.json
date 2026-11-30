@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "compliance-weekly-audit",
+      "name": "audit-hebdo-catalogue",
+      "prompt": "Audite les produits publies : presence des 4 blocs GPSR, coherence fabricant/personne responsable, avertissements dans la langue du marche. Ecris compliance/audits/ et bloque les fiches non conformes.",
+      "schedule": "0 7 * * 3",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

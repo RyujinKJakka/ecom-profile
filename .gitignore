@@ -1,0 +1,45 @@
+# Secrets et identites
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+
+# Runtime Hermes
+state.db
+state.db-shm
+state.db-wal
+hermes_state.db
+response_store.db*
+gateway.pid
+gateway_state.json
+processes.json
+active_profile
+.update_check
+
+# Donnees utilisateur
+memories/
+sessions/
+logs/
+plans/
+workspace/
+home/
+local/
+
+# Caches et artefacts
+cache/
+*_cache/
+backups/
+state-snapshots/
+checkpoints/
+sandboxes/
+image_cache/
+audio_cache/
+document_cache/
+browser_screenshots/
+
+# Systeme
+.DS_Store
+__pycache__/
+node_modules/

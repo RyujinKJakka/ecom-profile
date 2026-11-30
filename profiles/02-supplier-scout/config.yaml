@@ -1,0 +1,88 @@
+# Profil Hermes : supplier-scout
+# Installation : hermes profile install ./profiles/02-supplier-scout --name supplier-scout --alias
+
+model:
+  default: "openrouter/deepseek/deepseek-v4-flash"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - web
+  - browser
+  - file
+  - code_execution
+  - vision
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+    - terminal
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu compares et tu documentes. Tu ne commandes jamais et tu ne paies jamais.
+    REFUSE toute commande qui cree, modifie ou paie une commande fournisseur.
+    REFUSE toute ecriture hors de suppliers/.
+    APPROUVE la lecture des catalogues fournisseurs et le calcul de fret.
+    ESCALADE si un fournisseur demande un paiement, un virement ou un contrat.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  supplier:
+    url: "http://127.0.0.1:8789/mcp"
+    headers:
+      Authorization: "Bearer ${SUPPLIER_TOKEN}"
+    tools:
+      include: [supplier_search, supplier_detail, supplier_variants, supplier_stock, supplier_freight, supplier_docs]
+      resources: false
+      prompts: false
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_get_product, store_search_products]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2

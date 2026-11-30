@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "id": "supplier-daily-refresh",
+      "name": "refresh-stock-delais",
+      "prompt": "Rafraichis stock, prix et delais des fournisseurs actifs. Signale toute variation de plus de 10 % ou tout passage en rupture dans suppliers/alerts/.",
+      "schedule": "0 5 * * *",
+      "timezone": "Europe/Rome",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Active apres validation du profil"
+    }
+  ]
+}

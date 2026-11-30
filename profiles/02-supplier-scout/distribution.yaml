@@ -1,0 +1,20 @@
+name: supplier-scout
+version: 0.1.0
+description: "Sourcier : transforme un candidat en devis fournisseur reel (cout rendu, stock, delai, documents, fiabilite). Ne commande pas, ne paie pas."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: SUPPLIER_API_URL
+    description: "URL du MCP fournisseur"
+    required: true
+  - name: SUPPLIER_TOKEN
+    description: "Token lecture du MCP fournisseur"
+    required: true
+  - name: SUPPLIER_DEFAULT_COUNTRY
+    description: "Pays de destination par defaut"
+    required: false
+  - name: SUPPLIER_CURRENCY
+    description: "Devise de reference (EUR)"
+    required: false

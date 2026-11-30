@@ -1,0 +1,20 @@
+name: orchestrator
+version: 0.1.0
+description: "Chef d'orchestre : transforme un objectif business en cartes Kanban, arbitre et rend compte. N'execute rien lui-meme."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne de la boutique"
+    required: true
+  - name: STORE_TOKEN_READ
+    description: "Token lecture seule du MCP store"
+    required: true
+  - name: ANALYTICS_TOKEN
+    description: "Token lecture analytics"
+    required: false
+  - name: KANBAN_BOARD
+    description: "Nom du board Kanban (defaut : boutique)"
+    required: false

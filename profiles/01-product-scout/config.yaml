@@ -1,0 +1,87 @@
+# Profil Hermes : product-scout
+# Installation : hermes profile install ./profiles/01-product-scout --name product-scout --alias
+
+model:
+  default: "openrouter/deepseek/deepseek-v4-flash"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - web
+  - browser
+  - file
+  - terminal
+  - code_execution
+  - vision
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu cherches et tu documentes. Tu ne publies rien et tu ne contactes aucun fournisseur.
+    REFUSE toute ecriture hors de research/.
+    REFUSE toute commande qui modifie catalog/, pricing/ ou la boutique.
+    APPROUVE les appels de scraping raisonnables et la lecture du catalogue.
+    ESCALADE si un candidat souleve un risque sante, securite ou contrefacon.
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_list_products, store_search_products, store_get_categories]
+      resources: false
+      prompts: false
+  market:
+    command: "python"
+    args: ["/home/r/web/mcp_server.py"]
+    tools:
+      include: [web_search, aliexpress_search, web_scrape, web_screenshot]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2

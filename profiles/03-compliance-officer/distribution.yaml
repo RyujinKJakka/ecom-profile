@@ -1,0 +1,26 @@
+name: compliance-officer
+version: 0.1.0
+description: "Conformite UE : GPSR, produits restreints, allegations, fiscalite. Veto bloquant sur toute publication."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: STORE_API_URL
+    description: "URL de l'API interne"
+    required: true
+  - name: STORE_TOKEN_READ
+    description: "Token lecture seule"
+    required: true
+  - name: SUPPLIER_TOKEN
+    description: "Token lecture documents fournisseur"
+    required: false
+  - name: EU_RESPONSIBLE_NAME
+    description: "Nom de la personne responsable UE"
+    required: false
+  - name: EU_RESPONSIBLE_ADDRESS
+    description: "Adresse postale"
+    required: false
+  - name: EU_RESPONSIBLE_EMAIL
+    description: "Email"
+    required: false

@@ -1,0 +1,89 @@
+# Profil Hermes : compliance-officer
+# Installation : hermes profile install ./profiles/03-compliance-officer --name compliance-officer --alias
+
+model:
+  default: "openrouter/anthropic/claude-sonnet-5-5"
+
+terminal:
+  backend: local
+  cwd: "/home/r/store-ops"
+  timeout: 180
+
+timezone: "Europe/Rome"
+
+toolsets:
+  - web
+  - file
+  - vision
+  - memory
+  - todo
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+    - kanban
+    - terminal
+    - browser
+    - code_execution
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu proteges l'entreprise. Ton record est obligatoire avant toute publication.
+    REFUSE toute commande qui publie, modifie ou supprime un produit.
+    REFUSE de valider un produit sans personne responsable UE quand le fabricant est hors UE.
+    REFUSE les allegations sante, securite ou performance non prouvees.
+    APPROUVE la lecture des fiches, des documents fournisseur et des textes reglementaires.
+    ESCALADE tout produit dont la categorie est incertaine (jouet, cosmetique, electrique, alimentaire).
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  write_approval: false
+
+skills:
+  write_approval: true
+
+security:
+  redact_secrets: true
+
+mcp_servers:
+  store:
+    url: "http://127.0.0.1:8788/mcp"
+    headers:
+      Authorization: "Bearer ${STORE_TOKEN_READ}"
+    tools:
+      include: [store_get_product, store_get_product_draft, store_list_products]
+      resources: false
+      prompts: false
+  supplier:
+    url: "http://127.0.0.1:8789/mcp"
+    headers:
+      Authorization: "Bearer ${SUPPLIER_TOKEN}"
+    tools:
+      include: [supplier_docs]
+      resources: false
+      prompts: false
+
+delegation:
+  max_concurrent_children: 4
+  max_spawn_depth: 1
+  oneshot_max_children: 2
