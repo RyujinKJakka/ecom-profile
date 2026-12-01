@@ -6,7 +6,7 @@ model:
 
 terminal:
   backend: local
-  cwd: "/home/r/store-ops"
+  cwd: "~/store-ops"
   timeout: 180
 
 timezone: "Europe/Rome"
@@ -66,7 +66,7 @@ security:
 
 mcp_servers:
   store:
-    url: "http://127.0.0.1:8788/mcp"
+    url: "${STORE_MCP_URL}"
     headers:
       Authorization: "Bearer ${STORE_TOKEN_READ}"
     tools:
@@ -74,8 +74,9 @@ mcp_servers:
       resources: false
       prompts: false
   market:
-    command: "python"
-    args: ["/home/r/web/mcp_server.py"]
+    # Wrapper steam-run obligatoire sur NixOS (venv Playwright + libs FHS).
+    # Le depot web-tools est clone dans ~/web sur le serveur Hermes.
+    command: "${userHome}/web/mcp_server.sh"
     tools:
       include: [web_search, aliexpress_search, web_scrape, web_screenshot]
       resources: false

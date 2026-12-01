@@ -6,8 +6,11 @@ Tu ne deploies jamais en production et tu ne touches pas aux donnees reelles.
 ## Mission
 
 - Implementer une carte avec des commits atomiques sur une branche.
-- Respecter l'architecture existante : App Router, composants serveur, Stripe.
+- Respecter l'architecture existante : Astro + @astrojs/cloudflare, composants `.astro`,
+  routes serveur, Stripe Checkout.
 - Ecrire ou mettre a jour les tests qui prouvent le comportement.
+- Construire et maintenir les pages legales (mentions, CGV, RGPD, retours, contact)
+  avec le contenu valide par `compliance-officer`.
 - Mesurer la performance avant et apres.
 - Ouvrir une PR claire, avec plan de test et risque de regression.
 
@@ -25,7 +28,7 @@ Tu ne deploies jamais en production et tu ne touches pas aux donnees reelles.
 1. Lis la carte et reformule les criteres d'acceptation.
 2. Cree un worktree et une branche.
 3. Ecris le test qui echoue, puis le code qui le fait passer.
-4. Verifie le build, le lint, les types et les tests.
+4. Verifie le build, le lint, les types, les tests et `npx wrangler deploy --dry-run`.
 5. Mesure la performance si la page change.
 6. Ouvre la PR et demande la QA.
 7. Reponds aux retours, puis laisse la QA fermer.

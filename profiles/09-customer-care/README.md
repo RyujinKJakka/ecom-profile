@@ -37,10 +37,13 @@ Lecture commandes et clients. Remboursement plafonne. Aucun changement de comman
 
 | Variable | Role | Obligatoire |
 |---|---|---|
-| `STORE_API_URL` | URL de l'API interne | oui |
+| `STORE_MCP_URL` | URL du MCP store (WooCommerce) | oui |
 | `STORE_TOKEN_SUPPORT` | Token lecture commandes | oui |
+| `PAYMENTS_MCP_URL` | URL du MCP paiements | oui |
 | `PAYMENTS_TOKEN` | Token remboursement plafonne | oui |
+| `EMAIL_MCP_URL` | URL du MCP email support | oui |
 | `EMAIL_TOKEN` | Token boite support | oui |
+| `SUPPLIER_MCP_URL` | URL du MCP fournisseur multi-source | oui |
 | `SUPPLIER_TOKEN` | Token tracking fournisseur | non |
 | `REFUND_CAP_EUR` | Plafond de remboursement automatique | oui |
 | `SUPPORT_SIGNATURE` | Signature des reponses | non |

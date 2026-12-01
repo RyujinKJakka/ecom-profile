@@ -18,7 +18,7 @@ Il s'installe independamment avec `hermes profile install`.
 | `03-compliance-officer` | compliance-officer | GPSR, restrictions, allegations, veto | 1 |
 | `04-pricing-strategist` | pricing-strategist | Cout rendu, marge, prix, garde-fous | 1 |
 | `05-catalog-manager` | catalog-manager | Fiches produit, SEO, medias, publication | 1 |
-| `06-storefront-engineer` | storefront-engineer | Code Next.js, checkout, performance | 2 |
+| `06-storefront-engineer` | storefront-engineer | Code Astro, checkout, performance | 2 |
 | `07-storefront-qa` | storefront-qa | Revue, e2e, a11y, validation | 2 |
 | `08-ops-controller` | ops-controller | Monitoring, incidents, digest | 2 |
 | `09-customer-care` | customer-care | SAV, retours, WISMO, escalade | 2 |
@@ -56,11 +56,31 @@ sur un modele rapide et moins cher.
 ## Prerequis
 
 - Hermes Agent a jour (`hermes doctor` doit etre vert).
-- Un depot `store-ops` monte sur `/home/r/store-ops` : c'est la source de verite
+- Un depot `store-ops` monte sur `~/store-ops` : c'est la source de verite
   partagee entre profils (catalogue, recherche, devis, conformite, decisions).
-- Un MCP `store` local exposant l'API de la boutique Next.js.
-- Un MCP `supplier` local en lecture seule au-dessus de CJ ou DSers.
+- Le depot du site clone sur `~/store-app` : `ecom-builder`, Astro + `@astrojs/cloudflare`
+  + Tailwind, catalogue WooCommerce alimente par AutoDS, paiement Stripe Checkout.
+- Un MCP `store` local exposant l'API de la boutique (WooCommerce alimente par AutoDS).
+- Un MCP `supplier` local en lecture seule, multi-source (CJ, DSers, AutoDS via
+  WooCommerce, toute source ajoutee ensuite).
+- Les URLs des MCP dans le `.env` de chaque profil (`STORE_MCP_URL`, `SUPPLIER_MCP_URL`,
+  `ANALYTICS_MCP_URL`, `PAYMENTS_MCP_URL`, `EMAIL_MCP_URL`, `ADS_MCP_URL`).
 - Les cles dans le `.env` de chaque profil, jamais dans `config.yaml`.
+
+## Deploiement sur le serveur Hermes
+
+Les profils sont portables : les chemins de travail sont des conventions a creer sur
+le serveur qui heberge Hermes.
+
+- `~/store-ops` : depot de donnees partage (catalogue, recherche, devis, conformite,
+  decisions). Le creer avant d'installer les profils.
+- `~/store-app` : clone du depot `ecom-builder` (Astro + Cloudflare Workers).
+- Les URLs des MCP sont des references `${VAR}` dans `config.yaml`, resolues depuis le
+  `.env` du profil. Si une variable manque, le serveur MCP concerne ne se connecte pas.
+- Si votre version de Hermes n'expanse pas `${VAR}` dans `terminal.cwd`, fixez-le :
+  `hermes -p <profil> config set terminal.cwd /chemin/absolu`.
+- Le MCP `market` du product-scout passe par `~/web/mcp_server.sh` (wrapper `steam-run`
+  obligatoire sur NixOS, pour Playwright et ses bibliotheques).
 
 ## Securite
 

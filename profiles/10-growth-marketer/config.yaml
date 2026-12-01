@@ -6,7 +6,7 @@ model:
 
 terminal:
   backend: local
-  cwd: "/home/r/store-ops"
+  cwd: "~/store-ops"
   timeout: 180
 
 timezone: "Europe/Rome"
@@ -66,7 +66,7 @@ security:
 
 mcp_servers:
   analytics:
-    url: "http://127.0.0.1:8790/mcp"
+    url: "${ANALYTICS_MCP_URL}"
     headers:
       Authorization: "Bearer ${ANALYTICS_TOKEN}"
     tools:
@@ -74,7 +74,7 @@ mcp_servers:
       resources: false
       prompts: false
   ads:
-    url: "http://127.0.0.1:8793/mcp"
+    url: "${ADS_MCP_URL}"
     headers:
       Authorization: "Bearer ${ADS_TOKEN}"
     tools:
@@ -82,7 +82,7 @@ mcp_servers:
       resources: false
       prompts: false
   email:
-    url: "http://127.0.0.1:8792/mcp"
+    url: "${EMAIL_MCP_URL}"
     headers:
       Authorization: "Bearer ${EMAIL_TOKEN}"
     tools:

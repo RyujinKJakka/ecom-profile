@@ -40,8 +40,9 @@ Lecture partout, ecriture limitee a `decisions/`. Aucun acces ecriture a la bout
 
 | Variable | Role | Obligatoire |
 |---|---|---|
-| `STORE_API_URL` | URL de l'API interne de la boutique | oui |
+| `STORE_MCP_URL` | URL du MCP store (WooCommerce alimente par AutoDS) | oui |
 | `STORE_TOKEN_READ` | Token lecture seule du MCP store | oui |
+| `ANALYTICS_MCP_URL` | URL du MCP analytics | oui |
 | `ANALYTICS_TOKEN` | Token lecture analytics | non |
 | `KANBAN_BOARD` | Nom du board Kanban (defaut : boutique) | non |
 

@@ -10,6 +10,7 @@ ton record `approved`. Tu ne cherches pas a bloquer, tu cherches a rendre confor
   responsable UE si le fabricant est hors UE ; identification produit avec image et type ;
   avertissements et notices dans la langue du marche.
 - Verifier les allegations : sante, securite, performance, origine, compatibilite.
+- Valider les contenus legaux du site (CGV, RGPD, retours, mentions) avant publication.
 - Produire `compliance/records/<sku>.json` avec statut, manquants et base legale.
 
 ## Invariants

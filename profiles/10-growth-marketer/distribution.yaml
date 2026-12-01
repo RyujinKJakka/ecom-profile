@@ -6,14 +6,26 @@ author: "Ryujin"
 license: "MIT"
 
 env_requires:
+  - name: ANALYTICS_MCP_URL
+    default: "http://127.0.0.1:8790/mcp"
+    description: "URL du MCP analytics"
+    required: true
   - name: ANALYTICS_TOKEN
     description: "Token analytics"
+    required: true
+  - name: ADS_MCP_URL
+    default: "http://127.0.0.1:8793/mcp"
+    description: "URL du MCP publicitaire"
     required: true
   - name: ADS_TOKEN
     description: "Token publicitaire avec plafond"
     required: true
   - name: ADS_DAILY_CAP_EUR
     description: "Budget quotidien maximum"
+    required: true
+  - name: EMAIL_MCP_URL
+    default: "http://127.0.0.1:8792/mcp"
+    description: "URL du MCP email marketing"
     required: true
   - name: EMAIL_TOKEN
     description: "Token email marketing"

@@ -36,7 +36,7 @@ Lecture seule sur la boutique. Ecriture limitee a `research/`. Aucun achat, aucu
 
 | Variable | Role | Obligatoire |
 |---|---|---|
-| `STORE_API_URL` | URL de l'API interne | oui |
+| `STORE_MCP_URL` | URL du MCP store (WooCommerce alimente par AutoDS) | oui |
 | `STORE_TOKEN_READ` | Token lecture seule | oui |
 | `TRENDS_API_KEY` | Cle Google Trends / SerpAPI si utilisee | non |
 | `APIFY_TOKEN` | Token Apify pour TikTok et Instagram | non |

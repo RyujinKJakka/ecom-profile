@@ -1,17 +1,26 @@
 name: supplier-scout
 version: 0.1.0
-description: "Sourcier : transforme un candidat en devis fournisseur reel (cout rendu, stock, delai, documents, fiabilite). Ne commande pas, ne paie pas."
+description: "Sourcier multi-source : transforme un candidat en devis fournisseur reel (cout rendu, stock, delai, documents, fiabilite). Ne commande pas, ne paie pas."
 hermes_requires: ">=0.21.0"
 author: "Ryujin"
 license: "MIT"
 
 env_requires:
-  - name: SUPPLIER_API_URL
-    description: "URL du MCP fournisseur"
+  - name: SUPPLIER_MCP_URL
+    default: "http://127.0.0.1:8789/mcp"
+    description: "URL du MCP fournisseur multi-source"
+    required: true
+  - name: STORE_MCP_URL
+    default: "http://127.0.0.1:8788/mcp"
+    description: "URL du MCP store (WooCommerce)"
     required: true
   - name: SUPPLIER_TOKEN
     description: "Token lecture du MCP fournisseur"
     required: true
+  - name: SUPPLIER_SOURCES
+    default: "cj,dsers,autods"
+    description: "Sources fournisseur actives (cj,dsers,autods,...)"
+    required: false
   - name: SUPPLIER_DEFAULT_COUNTRY
     description: "Pays de destination par defaut"
     required: false

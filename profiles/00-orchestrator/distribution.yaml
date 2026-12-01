@@ -6,11 +6,16 @@ author: "Ryujin"
 license: "MIT"
 
 env_requires:
-  - name: STORE_API_URL
-    description: "URL de l'API interne de la boutique"
+  - name: STORE_MCP_URL
+    default: "http://127.0.0.1:8788/mcp"
+    description: "URL du MCP store (WooCommerce alimente par AutoDS)"
     required: true
   - name: STORE_TOKEN_READ
     description: "Token lecture seule du MCP store"
+    required: true
+  - name: ANALYTICS_MCP_URL
+    default: "http://127.0.0.1:8790/mcp"
+    description: "URL du MCP analytics"
     required: true
   - name: ANALYTICS_TOKEN
     description: "Token lecture analytics"

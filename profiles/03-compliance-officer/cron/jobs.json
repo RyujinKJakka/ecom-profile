@@ -3,7 +3,7 @@
     {
       "id": "compliance-weekly-audit",
       "name": "audit-hebdo-catalogue",
-      "prompt": "Audite les produits publies : presence des 4 blocs GPSR, coherence fabricant/personne responsable, avertissements dans la langue du marche. Ecris compliance/audits/ et bloque les fiches non conformes.",
+      "prompt": "Audite les produits publies : presence des 4 blocs GPSR, coherence fabricant/personne responsable, avertissements dans la langue du marche. Ecris compliance/audits/ et marque les fiches non conformes comme blocked ; demande leur blocage a l'orchestrateur.",
       "schedule": "0 7 * * 3",
       "timezone": "Europe/Rome",
       "deliver": "local",

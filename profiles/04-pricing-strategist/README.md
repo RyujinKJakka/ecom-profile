@@ -37,8 +37,9 @@ Lecture seule sur la boutique. Ecriture limitee a `pricing/`. Aucun changement d
 
 | Variable | Role | Obligatoire |
 |---|---|---|
-| `STORE_API_URL` | URL de l'API interne | oui |
+| `STORE_MCP_URL` | URL du MCP store (WooCommerce) | oui |
 | `STORE_TOKEN_READ` | Token lecture seule | oui |
+| `SUPPLIER_MCP_URL` | URL du MCP fournisseur multi-source | oui |
 | `SUPPLIER_TOKEN` | Token lecture fournisseur | non |
 | `STRIPE_FEE_PCT` | Frais Stripe en pourcentage | non |
 | `STRIPE_FEE_FIXED_EUR` | Frais Stripe fixe par transaction | non |

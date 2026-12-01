@@ -38,9 +38,12 @@ Ecriture dans `marketing/`. Creation de brouillons de campagnes et d'emails. Bud
 
 | Variable | Role | Obligatoire |
 |---|---|---|
+| `ANALYTICS_MCP_URL` | URL du MCP analytics | oui |
 | `ANALYTICS_TOKEN` | Token analytics | oui |
+| `ADS_MCP_URL` | URL du MCP publicitaire | oui |
 | `ADS_TOKEN` | Token publicitaire avec plafond | oui |
 | `ADS_DAILY_CAP_EUR` | Budget quotidien maximum | oui |
+| `EMAIL_MCP_URL` | URL du MCP email marketing | oui |
 | `EMAIL_TOKEN` | Token email marketing | non |
 | `BRAND_VOICE_GUIDE` | Chemin du guide de marque | non |
 

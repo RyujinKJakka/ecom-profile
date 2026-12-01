@@ -6,17 +6,30 @@ author: "Ryujin"
 license: "MIT"
 
 env_requires:
-  - name: STORE_API_URL
-    description: "URL de l'API interne"
+  - name: STORE_MCP_URL
+    default: "http://127.0.0.1:8788/mcp"
+    description: "URL du MCP store (WooCommerce)"
     required: true
   - name: STORE_TOKEN_SUPPORT
     description: "Token lecture commandes"
     required: true
+  - name: PAYMENTS_MCP_URL
+    default: "http://127.0.0.1:8791/mcp"
+    description: "URL du MCP paiements"
+    required: true
   - name: PAYMENTS_TOKEN
     description: "Token remboursement plafonne"
     required: true
+  - name: EMAIL_MCP_URL
+    default: "http://127.0.0.1:8792/mcp"
+    description: "URL du MCP email support"
+    required: true
   - name: EMAIL_TOKEN
     description: "Token boite support"
+    required: true
+  - name: SUPPLIER_MCP_URL
+    default: "http://127.0.0.1:8789/mcp"
+    description: "URL du MCP fournisseur multi-source"
     required: true
   - name: SUPPLIER_TOKEN
     description: "Token tracking fournisseur"

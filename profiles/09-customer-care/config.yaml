@@ -6,7 +6,7 @@ model:
 
 terminal:
   backend: local
-  cwd: "/home/r/store-ops"
+  cwd: "~/store-ops"
   timeout: 180
 
 timezone: "Europe/Rome"
@@ -67,7 +67,7 @@ security:
 
 mcp_servers:
   store:
-    url: "http://127.0.0.1:8788/mcp"
+    url: "${STORE_MCP_URL}"
     headers:
       Authorization: "Bearer ${STORE_TOKEN_SUPPORT}"
     tools:
@@ -75,7 +75,7 @@ mcp_servers:
       resources: false
       prompts: false
   payments:
-    url: "http://127.0.0.1:8791/mcp"
+    url: "${PAYMENTS_MCP_URL}"
     headers:
       Authorization: "Bearer ${PAYMENTS_TOKEN}"
     tools:
@@ -83,7 +83,7 @@ mcp_servers:
       resources: false
       prompts: false
   email:
-    url: "http://127.0.0.1:8792/mcp"
+    url: "${EMAIL_MCP_URL}"
     headers:
       Authorization: "Bearer ${EMAIL_TOKEN}"
     tools:
@@ -91,7 +91,7 @@ mcp_servers:
       resources: false
       prompts: false
   supplier:
-    url: "http://127.0.0.1:8789/mcp"
+    url: "${SUPPLIER_MCP_URL}"
     headers:
       Authorization: "Bearer ${SUPPLIER_TOKEN}"
     tools:

@@ -1,6 +1,6 @@
 # storefront-engineer
 
-**Role** : Ingenieur boutique : code Next.js et Stripe. Travaille en branche, livre une PR, ne deploie jamais en production.
+**Role** : Ingenieur boutique : code Astro et Stripe. Travaille en branche, livre une PR, ne deploie jamais en production.
 **Phase** : Phase 2 — technique
 **Mode** : profil Hermes complet, installable independamment
 
@@ -33,12 +33,15 @@ Pour toute evolution du site : page, composant, checkout, performance, SEO techn
 
 Ecriture dans le depot du site, en branche. Aucun deploiement production. Aucune ecriture en base de production.
 
+Convention de chemin : le depot `ecom-builder` est clone sur `~/store-app` sur le serveur Hermes.
+Adapter `terminal.cwd` si le clone vit ailleurs. `SITE_REPO_PATH` doit pointer vers ce meme dossier.
+
 ## Variables d'environnement
 
 | Variable | Role | Obligatoire |
 |---|---|---|
 | `GITHUB_TOKEN` | Token GitHub avec acces au depot du site | oui |
-| `SITE_REPO_PATH` | Chemin local du depot Next.js | oui |
+| `SITE_REPO_PATH` | Chemin local du depot Astro (ecom-builder) | oui |
 | `PREVIEW_DEPLOY_HOOK` | Hook de deploiement preview | non |
 | `DATABASE_URL_DEV` | Base de developpement uniquement | non |
 

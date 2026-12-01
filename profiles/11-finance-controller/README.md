@@ -37,8 +37,9 @@ Lecture seule absolue. Ecriture limitee a `finance/`. Aucun paiement, aucun remb
 
 | Variable | Role | Obligatoire |
 |---|---|---|
-| `STORE_API_URL` | URL de l'API interne | oui |
+| `STORE_MCP_URL` | URL du MCP store (WooCommerce) | oui |
 | `STORE_TOKEN_READ` | Token lecture seule | oui |
+| `SUPPLIER_MCP_URL` | URL du MCP fournisseur multi-source | oui |
 | `STRIPE_SECRET_KEY_READ` | Cle Stripe restreinte lecture | oui |
 | `SUPPLIER_TOKEN` | Token couts fournisseur | non |
 | `VAT_RATES` | Taux de TVA par pays | non |

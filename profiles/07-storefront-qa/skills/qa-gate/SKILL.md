@@ -8,6 +8,7 @@ description: Checklist de revue bloquante avant merge ou publication.
 ## Checklist bloquante
 
 - [ ] Build, lint, types et tests verts
+- [ ] `npx wrangler deploy --dry-run` vert (Cloudflare Workers)
 - [ ] Pas de secret dans le diff
 - [ ] Validation serveur des entrees
 - [ ] Gestion des erreurs et des etats vides

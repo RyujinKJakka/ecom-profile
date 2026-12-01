@@ -37,8 +37,9 @@ Lecture seule sur la boutique, Stripe et analytics. Ecriture limitee a `reports/
 
 | Variable | Role | Obligatoire |
 |---|---|---|
-| `STORE_API_URL` | URL de l'API interne | oui |
+| `STORE_MCP_URL` | URL du MCP store (WooCommerce) | oui |
 | `STORE_TOKEN_READ` | Token lecture seule | oui |
+| `ANALYTICS_MCP_URL` | URL du MCP analytics | oui |
 | `STRIPE_SECRET_KEY_READ` | Cle Stripe restreinte lecture | oui |
 | `ANALYTICS_TOKEN` | Token analytics | non |
 | `ALERT_CHAT_ID` | Canal Telegram d'alerte | non |

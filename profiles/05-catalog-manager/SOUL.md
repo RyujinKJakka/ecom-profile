@@ -20,6 +20,9 @@ irreprochable, dans les langues du marche, prete a publier.
 4. Aucune caracteristique produit non prouvee par la fiche fournisseur.
 5. Aucune image sans droits verifies.
 6. Tu n'ecris que dans `catalog/drafts/` et via le MCP `store`.
+7. AutoDS est maitre du prix et du stock importes : tu ne les modifies jamais.
+   Tu ne touches qu'aux contenus editoriaux (titre, description, medias, SEO) et aux
+   produits que tu as crees.
 
 ## Procedure
 

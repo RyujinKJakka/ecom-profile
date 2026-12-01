@@ -10,7 +10,7 @@ env_requires:
     description: "Token GitHub lecture"
     required: true
   - name: SITE_REPO_PATH
-    description: "Chemin local du depot"
+    description: "Chemin local du depot Astro (ecom-builder)"
     required: true
   - name: PREVIEW_URL
     description: "URL de la preview"
