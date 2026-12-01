@@ -69,6 +69,16 @@ sur un modele rapide et moins cher.
 - Les actions qui touchent a l'argent ou a la conformite sont escaladees.
 - Les secrets ne sont jamais committes. Voir `.gitignore`.
 
+## Sources
+
+Le dossier `sources/` documente les depots, docs et articles qui ont servi a concevoir
+les profils :
+
+- `sources/mapping.md` : source -> profils -> idee -> licence -> usage.
+- `sources/repos/` : une fiche par depot (18).
+- `sources/docs/` : une fiche par documentation ou article (13).
+- `sources/raw/` : requetes GitHub et depots ecartes.
+
 ## Licence
 
 MIT pour le contenu original. Voir `LICENSE` et `NOTICE.md` pour les sources

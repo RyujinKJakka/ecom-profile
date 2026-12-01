@@ -17,6 +17,12 @@ provenant d'un depot sans licence n'y est reproduit.
 | [branded-dropshipping/skills](https://github.com/branded-dropshipping/skills) | Limited Use | Reference uniquement, aucun texte ni skill derive |
 | [openshiporg/openship](https://github.com/openshiporg/openship) | AGPL-3.0 | Reference d'architecture fulfillment, aucun code |
 
+## Sources detaillees
+
+Chaque source a une fiche dans `sources/repos/` ou `sources/docs/`, et la vue
+d'ensemble se trouve dans `sources/mapping.md`. Les requetes de recherche et les
+depots ecartes sont dans `sources/raw/`.
+
 ## Regles
 
 - MIT et Apache-2.0 : mecanisme reimplemente, attribution ici.
