@@ -27,6 +27,10 @@ workspace/
 home/
 local/
 
+# Exception : les documents de profil sont du contenu versionne, pas des donnees runtime.
+!profiles/*/workspace/
+!profiles/*/workspace/**
+
 # Caches et artefacts
 cache/
 *_cache/
