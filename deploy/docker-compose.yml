@@ -12,9 +12,13 @@ services:
       TZ: "${TZ:-Europe/Brussels}"
       HERMES_HOME: /home/hermes/.hermes
       HOME: /home/hermes
+      PATH: "/home/hermes/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin"
     volumes:
-      # Home Hermes isole du conteneur : ne jamais monter /home/s/.hermes ici.
-      - hermes-team-home:/home/hermes/.hermes
+      # Configuration Hermes isolee du conteneur, visible sur l'hote dans ./config.
+      # Ne jamais monter /home/s/.hermes ici.
+      - ./config:/home/hermes/.hermes
+      # Lanceur/caches du conteneur, separes de la configuration.
+      - ./local:/home/hermes/.local
       # Espace partage de collaboration (donnees/chat), pas de configuration Hermes.
       - /home/s/store-ops:/home/hermes/store-ops
       # Depot du site en lecture seule : l'ecriture reste au lead hote.
@@ -30,7 +34,3 @@ services:
       retries: 3
       start_period: 30s
     stop_grace_period: 30s
-
-volumes:
-  hermes-team-home:
-    name: hermes-team-home

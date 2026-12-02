@@ -35,7 +35,10 @@ Hote (nixos-server, user s, UID 1000)
 Les deux Hermes ne partagent **aucun fichier de configuration** :
 
 - L'hote garde `/home/s/.hermes` (config, `.env`, profils, `state.db`).
-- Le conteneur utilise le volume `hermes-team-home` monte sur `/home/hermes/.hermes`.
+- Le conteneur utilise uniquement `/home/s/docker/hermes/config`, monte sur
+  `/home/hermes/.hermes` (config, `.env`, profils, `state.db`).
+- Le lanceur et les caches du conteneur vivent dans `/home/s/docker/hermes/local`,
+  monte sur `/home/hermes/.local`.
 - Le compose ne monte **jamais** `/home/s/.hermes` ni un fichier de config de l'hote.
 - Le seul partage est `/home/s/store-ops` (donnees et fil de discussion) et le depot
   du site en lecture seule. Ce sont des donnees de projet, pas la configuration Hermes.
@@ -43,28 +46,34 @@ Les deux Hermes ne partagent **aucun fichier de configuration** :
 
 ## Creation du conteneur (docker compose)
 
-Le compose vit dans `/home/s/docker/docker-compose.yml` (template :
-`deploy/docker-compose.yml` du depot) :
+Le compose vit dans `/home/s/docker/hermes/` (template : `deploy/docker-compose.yml`
+du depot). La configuration Hermes du conteneur est stockee dans le sous-dossier
+`config/` ; le lanceur dans `local/`.
 
 ```bash
-mkdir -p /home/s/docker /home/s/store-ops
-cp /home/s/ecom-profile/deploy/docker-compose.yml /home/s/docker/docker-compose.yml
-cp /home/s/ecom-profile/deploy/.env.example /home/s/docker/.env
+mkdir -p /home/s/docker/hermes/config /home/s/docker/hermes/local
+cp /home/s/ecom-profile/deploy/docker-compose.yml /home/s/docker/hermes/docker-compose.yml
+cp /home/s/ecom-profile/deploy/.env.example /home/s/docker/hermes/.env
+mkdir -p /home/s/store-ops
 cp -r /home/s/ecom-profile/shared/store-ops/. /home/s/store-ops/
 
-cd /home/s/docker
+cd /home/s/docker/hermes
 docker compose up -d
 ```
 
-Le compose reutilise le volume nomme `hermes-team-home` ; il ne le supprime jamais.
-Aucun port n'est publie. Le gateway tourne comme processus principal du conteneur.
+Le compose ne supprime jamais `config/`. Aucun port n'est publie. Le gateway tourne
+comme processus principal du conteneur.
 
-Migration depuis un conteneur `docker run` existant (le volume est conserve) :
+Migration depuis un volume nomme existant (le volume est conserve comme sauvegarde) :
 
 ```bash
-docker stop hermes-team
-docker rm hermes-team
-cd /home/s/docker && docker compose up -d
+mkdir -p /home/s/docker/hermes/config
+docker run --rm -v hermes-team-home:/from -v /home/s/docker/hermes/config:/to \
+  python:3.14-slim sh -c 'cp -a /from/. /to/ && chown -R 1000:100 /to'
+mkdir -p /home/s/docker/hermes/local/bin
+ln -sfn /home/hermes/.hermes/hermes-agent/.hermes/bin/hermes \
+  /home/s/docker/hermes/local/bin/hermes
+cd /home/s/docker/hermes && docker compose up -d
 ```
 
 Installer Hermes dans le conteneur une seule fois (suivre la methode officielle,
