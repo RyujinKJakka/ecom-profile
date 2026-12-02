@@ -1,0 +1,88 @@
+model:
+  default: deepseek-flash
+  provider: deepseek
+  base_url: https://api.deepseek.com/v1
+  api_mode: chat_completions
+_config_version: 53
+
+timezone: "Europe/Brussels"
+
+stt:
+  provider: local
+  local:
+    model: small
+tts:
+  use_gateway: false
+  edge:
+    voice: fr-FR-DeniseNeural
+web:
+  backend: searxng
+  use_gateway: false
+browser:
+  cdp_url: http://127.0.0.1:9223
+  cloud_provider: local
+  use_gateway: false
+
+agent:
+  clarify_timeout: 90
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+  smart_policy: |
+    Tu diriges le projet Vela Market. Tu peux lire, coder, tester et preparer.
+    REFUSE la lecture ou l'affichage d'un .env ou d'un secret.
+    REFUSE tout deploiement production non demande explicitement par l'humain.
+    REFUSE toute commande qui modifie la marque, le domaine ou les informations legales.
+    APPROUVE les commandes de build, test, lint, git local et la lecture de fichiers.
+    ESCALADE toute action qui touche a l'argent, a la production ou a la conformite.
+
+security:
+  redact_secrets: true
+session_reset:
+  mode: none
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+
+checkpoints:
+  enabled: true
+  max_snapshots: 20
+
+worktrees:
+  archive_dirty: true
+  archive_max_file_mb: 50
+  archive_retention_days: 30
+  max_total_gb: 0
+
+platform_toolsets:
+  cli:
+  - browser
+  - clarify
+  - code_execution
+  - computer_use
+  - connections
+  - cronjob
+  - file
+  - image_gen
+  - kanban
+  - memory
+  - session_search
+  - skills
+  - terminal
+  - todo
+  - tts
+  - vision
+  - web
+
+terminal:
+  cwd: /home/s/projects/ecom-builder

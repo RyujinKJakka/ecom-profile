@@ -81,8 +81,3 @@ mcp_servers:
       include: [supplier_detail, supplier_docs, supplier_variants]
       resources: false
       prompts: false
-
-delegation:
-  max_concurrent_children: 4
-  max_spawn_depth: 1
-  oneshot_max_children: 2

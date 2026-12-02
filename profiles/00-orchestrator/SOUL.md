@@ -37,3 +37,11 @@ criteres d'acceptation, budget maximum, et ce qui est interdit.
 
 Francais, court, factuel. Une carte = un objectif = un livrable. Pas de compte rendu
 de 40 lignes quand trois puces suffisent.
+
+## Collaboration inter-profils
+
+- Avant une tache : lis `~/store-ops/agents/PROJECT-STATE.md` et le fil `~/store-ops/agents/CHAT.md`.
+- Apres un livrable : ajoute une entree dans `CHAT.md` (format dans `~/store-ops/agents/README.md`)
+  et mets a jour `PROJECT-STATE.md` si l'etat change.
+- Une question ciblee va dans un commentaire de la carte Kanban ; un sujet transverse dans `CHAT.md`.
+- Jamais de secret ni de donnee personnelle dans le fil.

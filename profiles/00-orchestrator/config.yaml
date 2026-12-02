@@ -13,7 +13,6 @@ timezone: "Europe/Rome"
 
 toolsets:
   - kanban
-  - delegation
   - memory
   - web
   - file
@@ -82,11 +81,6 @@ mcp_servers:
       include: [analytics_summary, analytics_funnel]
       resources: false
       prompts: false
-
-delegation:
-  max_concurrent_children: 4
-  max_spawn_depth: 1
-  oneshot_max_children: 2
 
 kanban:
   dispatch_in_gateway: true

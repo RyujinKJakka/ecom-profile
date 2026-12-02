@@ -1,0 +1,17 @@
+name: ecom-builder
+version: 0.2.0
+description: "Lead technique Vela Market : build Astro/Cloudflare, catalogue CJ multi-source, revue et orchestration des profils specialises via Kanban. Ne cree pas de sous-agents."
+hermes_requires: ">=0.21.0"
+author: "Ryujin"
+license: "MIT"
+
+env_requires:
+  - name: DEEPSEEK_API_KEY
+    description: "Cle API DeepSeek du profil lead"
+    required: true
+  - name: SEARXNG_URL
+    description: "URL SearXNG pour la recherche web"
+    required: false
+  - name: GITHUB_TOKEN
+    description: "Token GitHub pour PR et CI (optionnel si gh/SSH suffit)"
+    required: false

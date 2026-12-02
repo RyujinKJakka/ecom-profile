@@ -12,6 +12,7 @@ Il s'installe independamment avec `hermes profile install`.
 
 | Dossier | Profil | Role | Phase |
 |---|---|---|---|
+| `12-ecom-builder` | ecom-builder | Lead technique : build Astro/Cloudflare, deploiement, revue, orchestration Kanban | 0 |
 | `00-orchestrator` | orchestrator | Chef d'orchestre, cartes Kanban, arbitrage | 1 |
 | `01-product-scout` | product-scout | Recherche et scoring produit | 1 |
 | `02-supplier-scout` | supplier-scout | Sourcing, cout rendu, documents | 1 |
@@ -27,23 +28,52 @@ Il s'installe independamment avec `hermes profile install`.
 
 ## Ordre d'installation
 
-1. `00-orchestrator` : cree le board et les conventions.
-2. `01` a `05` : le pipeline produit, dans cet ordre.
-3. `06` et `07` : le code et la QA.
-4. `08` et `09` : l'exploitation.
-5. `10` et `11` : la croissance et la finance.
+1. `12-ecom-builder` : le lead technique, sur l'hote (depot du site, build, deploiement).
+2. `01` a `05` : le pipeline produit, dans l'ordre.
+3. `08` et `09` : l'exploitation et le support.
+4. `10` et `11` : la croissance et la finance.
+5. `06` et `07` : optionnels, si le volume de code justifie des executeurs dedies.
+   `00-orchestrator` n'est pas installe : `ecom-builder` tient ce role.
 
 ```bash
-hermes profile install ./profiles/00-orchestrator --name orchestrator --alias
+hermes profile install ./profiles/12-ecom-builder --name ecom-builder --alias
 hermes profile install ./profiles/01-product-scout --name product-scout --alias
 # ...
 hermes profile list
 ```
 
+## Architecture recommandee : lead hote + equipe conteneur
+
+- `ecom-builder` (12) reste sur l'hote : depot du site, build, deploiement, PR, secrets.
+- Les profils 01–05 et 08–11 tournent dans un conteneur Hermes dedie (`hermes-team`).
+- Les deux partagent `~/store-ops/` (volume monte) : roster, fil de discussion, etat,
+  donnees metier.
+- Le lead assigne via le pont `~/store-ops/agents/kanban-remote.sh` (`docker exec`).
+- **Aucun sous-agent** : `delegate_task`, le toolset `delegation` et le plugin
+  `advanced-delegation` sont retires de tous les profils. La hierarchie est plate :
+  lead -> cartes Kanban -> profils.
+
+Voir `docs/DOCKER-DEPLOYMENT.md` pour le montage du conteneur, des volumes, de l'UID
+et du pont Kanban.
+
+## Collaboration inter-profils
+
+Le dossier `shared/store-ops/` contient les templates a deployer dans `~/store-ops/` :
+
+- `agents/ROSTER.md` : liste des agents, roles, assignee Kanban.
+- `agents/PROJECT-STATE.md` : etat partage (phase, version, blocages, prochaines etapes).
+- `agents/CHAT.md` : fil de discussion append-only (contexte, decision, preuve, suite).
+- `agents/README.md` : protocole et format des entrees.
+- `agents/kanban-remote.sh` : pont Kanban hote -> conteneur.
+
+Chaque SOUL contient une section « Collaboration inter-profils » qui impose de lire
+`PROJECT-STATE.md` et `CHAT.md` avant une tache, et d'y poster apres un livrable.
+
 ## Modeles
 
-Les modeles des `config.yaml` sont des valeurs de depart (`openrouter/...`).
-Ajuste-les selon les providers reellement configures dans ton Hermes :
+Les modeles des `config.yaml` sont des valeurs de depart (`openrouter/...` pour la
+plupart, `deepseek-flash` pour `ecom-builder`). Ajuste-les selon les providers
+reellement configures dans ton Hermes :
 
 ```bash
 hermes -p <profil> config set model.default <provider>/<modele>
@@ -56,31 +86,47 @@ sur un modele rapide et moins cher.
 ## Prerequis
 
 - Hermes Agent a jour (`hermes doctor` doit etre vert).
-- Un depot `store-ops` monte sur `~/store-ops` : c'est la source de verite
-  partagee entre profils (catalogue, recherche, devis, conformite, decisions).
-- Le depot du site clone sur `~/store-app` : `ecom-builder`, Astro + `@astrojs/cloudflare`
-  + Tailwind, catalogue WooCommerce alimente par AutoDS, paiement Stripe Checkout.
-- Un MCP `store` local exposant l'API de la boutique (WooCommerce alimente par AutoDS).
+- Un dossier partage `~/store-ops` avec les templates de `shared/store-ops/` :
+  c'est la source de verite partagee (agents, catalogue, recherche, devis, conformite,
+  pricing, decisions).
+- Le depot du site clone sur `/home/s/projects/ecom-builder` (ou `~/store-app`) :
+  `ecom-builder`, Astro + `@astrojs/cloudflare` + Tailwind, catalogue CJ (ADR-011),
+  WooCommerce prevu pour les commandes, paiement Stripe Checkout.
+- Un MCP `store` local exposant l'API de la boutique (WooCommerce ou snapshot CJ).
 - Un MCP `supplier` local en lecture seule, multi-source (CJ, DSers, AutoDS via
   WooCommerce, toute source ajoutee ensuite).
 - Les URLs des MCP dans le `.env` de chaque profil (`STORE_MCP_URL`, `SUPPLIER_MCP_URL`,
   `ANALYTICS_MCP_URL`, `PAYMENTS_MCP_URL`, `EMAIL_MCP_URL`, `ADS_MCP_URL`).
 - Les cles dans le `.env` de chaque profil, jamais dans `config.yaml`.
+- **Aucun sous-agent** : `delegate_task` et le toolset `delegation` sont retires.
+  L'orchestration passe par Kanban.
 
 ## Deploiement sur le serveur Hermes
 
-Les profils sont portables : les chemins de travail sont des conventions a creer sur
-le serveur qui heberge Hermes.
+Deux modes possibles :
 
-- `~/store-ops` : depot de donnees partage (catalogue, recherche, devis, conformite,
-  decisions). Le creer avant d'installer les profils.
-- `~/store-app` : clone du depot `ecom-builder` (Astro + Cloudflare Workers).
+1. **Tout dans le meme Hermes** : installer `12-ecom-builder`, `01`–`05` et `08`–`11`
+   dans `~/.hermes/profiles`. C'est le plus simple ; le board Kanban est partage
+   nativement.
+2. **Lead hote + equipe conteneur** : `ecom-builder` reste sur l'hote, les autres
+   profils tournent dans un conteneur Docker `hermes-team`. `~/store-ops` est monte
+   dans les deux, et le lead assigne via `~/store-ops/agents/kanban-remote.sh`
+   (`docker exec`). Voir `docs/DOCKER-DEPLOYMENT.md`.
+
+Conventions :
+
+- `~/store-ops` : copier `shared/store-ops/` (agents, research, suppliers, compliance,
+  pricing, catalog, reports, support, marketing, finance, decisions).
+- Site : `/home/s/projects/ecom-builder` (ou `~/store-app`) ; adapter `terminal.cwd`.
 - Les URLs des MCP sont des references `${VAR}` dans `config.yaml`, resolues depuis le
   `.env` du profil. Si une variable manque, le serveur MCP concerne ne se connecte pas.
 - Si votre version de Hermes n'expanse pas `${VAR}` dans `terminal.cwd`, fixez-le :
   `hermes -p <profil> config set terminal.cwd /chemin/absolu`.
+- Le script `scripts/adapt-server.sh` adapte un clone aux modeles DeepSeek, a la
+  timezone, aux chemins et desactive les MCP non construits.
 - Le MCP `market` du product-scout passe par `~/web/mcp_server.sh` (wrapper `steam-run`
-  obligatoire sur NixOS, pour Playwright et ses bibliotheques).
+  obligatoire sur NixOS, pour Playwright et ses bibliotheques) ; s'il n'est pas
+  disponible, le laisser desactive.
 
 ## Securite
 

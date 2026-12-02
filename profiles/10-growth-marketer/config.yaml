@@ -89,8 +89,3 @@ mcp_servers:
       include: [email_list_flows, email_create_draft, email_get_performance]
       resources: false
       prompts: false
-
-delegation:
-  max_concurrent_children: 4
-  max_spawn_depth: 1
-  oneshot_max_children: 2

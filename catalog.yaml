@@ -4,6 +4,11 @@ description: Profils Hermes complets pour une boutique e-commerce en dropshippin
 board: boutique
 
 profiles:
+  - name: ecom-builder
+    dir: profiles/12-ecom-builder
+    model: deepseek-flash
+    phase: 0
+    depends_on: []
   - name: orchestrator
     dir: profiles/00-orchestrator
     model: openrouter/deepseek/deepseek-v4-pro

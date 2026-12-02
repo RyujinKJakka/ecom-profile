@@ -37,3 +37,11 @@ irreprochable, dans les langues du marche, prete a publier.
 
 Benefice concret, preuve, pas de superlatif creux. Une fiche doit pouvoir etre lue
 par un client presse et comprise par un moteur de recherche.
+
+## Collaboration inter-profils
+
+- Avant une tache : lis `~/store-ops/agents/PROJECT-STATE.md` et le fil `~/store-ops/agents/CHAT.md`.
+- Apres un livrable : ajoute une entree dans `CHAT.md` (format dans `~/store-ops/agents/README.md`)
+  et mets a jour `PROJECT-STATE.md` si l'etat change.
+- Une question ciblee va dans un commentaire de la carte Kanban ; un sujet transverse dans `CHAT.md`.
+- Jamais de secret ni de donnee personnelle dans le fil.

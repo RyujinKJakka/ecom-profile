@@ -1,0 +1,26 @@
+{
+  "jobs": [
+    {
+      "id": "eb-site-health",
+      "name": "verification-site",
+      "prompt": "Verifie l'URL de production (HTTP 200, contenu attendu, en-tetes de securite) et l'etat du depot (branche, commits non pousses, CI si disponible). Ecris le resultat dans ~/store-ops/reports/health/ et signale toute derive.",
+      "schedule": "0 7 * * *",
+      "timezone": "Europe/Brussels",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Activer apres validation du profil"
+    },
+    {
+      "id": "eb-weekly-qa",
+      "name": "revue-hebdo-qa",
+      "prompt": "Revue hebdomadaire : liens internes, budget performance, captures responsive, secrets dans le diff, dependances obsoletes. Ecris le rapport dans ~/store-ops/reports/qa/ et cree une carte Kanban pour chaque bloquant.",
+      "schedule": "0 9 * * 1",
+      "timezone": "Europe/Brussels",
+      "deliver": "local",
+      "enabled": false,
+      "state": "paused",
+      "paused_reason": "Activer apres validation du profil"
+    }
+  ]
+}

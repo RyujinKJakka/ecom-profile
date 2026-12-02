@@ -98,8 +98,3 @@ mcp_servers:
       include: [supplier_tracking, supplier_order_status]
       resources: false
       prompts: false
-
-delegation:
-  max_concurrent_children: 4
-  max_spawn_depth: 1
-  oneshot_max_children: 2
