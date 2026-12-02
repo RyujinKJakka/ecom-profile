@@ -93,6 +93,29 @@ for cfg in sorted(root.glob("*/config.yaml")):
         i += 1
 
     cfg.write_text("\n".join(out).rstrip() + "\n")
+
+    # Ajouter le provider DeepSeek si le bloc model ne le declare pas.
+    text = cfg.read_text()
+    lines = text.splitlines()
+    try:
+        mi = lines.index("model:")
+    except ValueError:
+        mi = None
+    if mi is not None:
+        end = mi + 1
+        while end < len(lines) and (lines[end].startswith(" ") or lines[end].strip() == ""):
+            end += 1
+        block = lines[mi + 1:end]
+        if not any(l.strip().startswith("provider:") for l in block):
+            di = next((k for k, l in enumerate(block) if l.strip().startswith("default:")), None)
+            insert_at = mi + 1 + (di + 1 if di is not None else 0)
+            lines[insert_at:insert_at] = [
+                "  provider: deepseek",
+                "  base_url: https://api.deepseek.com/v1",
+                "  api_mode: chat_completions",
+            ]
+            cfg.write_text("\n".join(lines).rstrip() + "\n")
+
     print(f"adapte: {cfg}")
 
 print("OK : modeles, timezone, chemins et MCP adaptes.")
