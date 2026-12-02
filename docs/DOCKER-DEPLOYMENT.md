@@ -30,28 +30,45 @@ Hote (nixos-server, user s, UID 1000)
 - Ne pas monter `~/.hermes` de l'hote dans le conteneur.
 - Le depot du site peut etre monte en lecture seule ; l'ecriture reste au lead hote.
 
-## Creation du conteneur
+## Isolation stricte des configurations
 
-Exemple de base (adapter a l'image Hermes officielle si disponible) :
+Les deux Hermes ne partagent **aucun fichier de configuration** :
+
+- L'hote garde `/home/s/.hermes` (config, `.env`, profils, `state.db`).
+- Le conteneur utilise le volume `hermes-team-home` monte sur `/home/hermes/.hermes`.
+- Le compose ne monte **jamais** `/home/s/.hermes` ni un fichier de config de l'hote.
+- Le seul partage est `/home/s/store-ops` (donnees et fil de discussion) et le depot
+  du site en lecture seule. Ce sont des donnees de projet, pas la configuration Hermes.
+- Aucun port publie, aucun token Telegram/Slack : pas de conflit de gateway ni de bot.
+
+## Creation du conteneur (docker compose)
+
+Le compose vit dans `/home/s/docker/docker-compose.yml` (template :
+`deploy/docker-compose.yml` du depot) :
 
 ```bash
-docker volume create hermes-team-home
-mkdir -p /home/s/store-ops
+mkdir -p /home/s/docker /home/s/store-ops
+cp /home/s/ecom-profile/deploy/docker-compose.yml /home/s/docker/docker-compose.yml
+cp /home/s/ecom-profile/deploy/.env.example /home/s/docker/.env
 cp -r /home/s/ecom-profile/shared/store-ops/. /home/s/store-ops/
 
-docker run -d --name hermes-team \
-  --restart unless-stopped \
-  --user 1000:100 \
-  -e TZ=Europe/Brussels \
-  -e HERMES_HOME=/home/hermes/.hermes \
-  -v hermes-team-home:/home/hermes/.hermes \
-  -v /home/s/store-ops:/home/hermes/store-ops \
-  -v /home/s/projects/ecom-builder:/home/hermes/ecom-builder:ro \
-  python:3.14-slim sleep infinity
+cd /home/s/docker
+docker compose up -d
 ```
 
-Installer Hermes dans le conteneur (suivre la methode officielle, version >= 0.21.0),
-puis verifier :
+Le compose reutilise le volume nomme `hermes-team-home` ; il ne le supprime jamais.
+Aucun port n'est publie. Le gateway tourne comme processus principal du conteneur.
+
+Migration depuis un conteneur `docker run` existant (le volume est conserve) :
+
+```bash
+docker stop hermes-team
+docker rm hermes-team
+cd /home/s/docker && docker compose up -d
+```
+
+Installer Hermes dans le conteneur une seule fois (suivre la methode officielle,
+version >= 0.21.0), puis verifier :
 
 ```bash
 docker exec -u 1000:100 hermes-team hermes --version
