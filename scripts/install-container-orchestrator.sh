@@ -141,7 +141,8 @@ docker exec -u "$UID_GID" "$CONTAINER" "$PY" /tmp/ecom-apply_overrides.py \
   --memory-append /tmp/ecom-memory-append.md \
   --host-memory /tmp/host-MEMORY.md \
   --host-user /tmp/host-USER.md \
-  --global-env /home/hermes/.hermes/.env
+  --global-env /home/hermes/.hermes/.env \
+  --global-config /home/hermes/.hermes/config.yaml
 
 log "Description et board Kanban"
 docker exec -u "$UID_GID" "$CONTAINER" \

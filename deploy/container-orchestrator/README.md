@@ -43,9 +43,9 @@ Le script :
 8. redémarre le conteneur et vérifie le profil.
 
 Le dashboard tourne en `--isolated` sur le profil `ecom-builder` : il lit la config
-du profil. Le `dashboard.basic_auth` existant (username, password_hash, secret) doit
-y être présent pour autoriser un bind `0.0.0.0`. Le script de déploiement peut le
-copier depuis la config globale du conteneur.
+du profil. Le script copie automatiquement le `dashboard.basic_auth` existant
+(username, password_hash, secret) depuis la config globale du conteneur ; sans lui,
+un bind `0.0.0.0` serait refusé.
 
 ## Mémoire et historique
 

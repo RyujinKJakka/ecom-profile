@@ -106,6 +106,7 @@ def main() -> None:
     parser.add_argument("--host-memory", required=True)
     parser.add_argument("--host-user", required=True)
     parser.add_argument("--global-env", required=True)
+    parser.add_argument("--global-config", default="/home/hermes/.hermes/config.yaml")
     args = parser.parse_args()
 
     profile_dir = Path(args.profile_dir)
@@ -177,6 +178,18 @@ def main() -> None:
     config["session_reset"] = {"mode": "none"}
     config["telemetry"] = {"shared_metrics": {"enabled": False, "send": False, "offer_version": 2}}
     config["checkpoints"] = {"enabled": True, "max_snapshots": 20}
+
+    # Le dashboard tourne en --isolated sur ce profil : il lui faut le basic_auth
+    # existant de la config globale (username, hash, secret). On ne copie jamais
+    # le mot de passe en clair.
+    global_cfg = yaml.safe_load(read(Path(args.global_config))) or {}
+    global_ba = (global_cfg.get("dashboard") or {}).get("basic_auth") or {}
+    keep = {k: v for k, v in global_ba.items() if k in ("username", "password_hash", "secret")}
+    current_ba = (config.get("dashboard") or {}).get("basic_auth") or {}
+    if keep.get("username") and keep.get("password_hash") and not (
+        current_ba.get("username") and current_ba.get("password_hash")
+    ):
+        config.setdefault("dashboard", {})["basic_auth"] = keep
 
     config_path.write_text(
         yaml.safe_dump(config, sort_keys=False, allow_unicode=True),

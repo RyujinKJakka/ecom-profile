@@ -113,8 +113,10 @@ Le script :
    ajuste les limites memoire ;
 6. cree le `.env` du profil avec la cle DeepSeek du conteneur ;
 7. retire le plugin `advanced-delegation` de la copie conteneur ;
-8. configure le board Kanban dans la config **globale** (`-p default`) et dans le profil ;
-9. redemarre le conteneur et verifie le profil.
+8. copie le `dashboard.basic_auth` existant dans la config du profil (dashboard
+   `--isolated`) ;
+9. configure le board Kanban dans la config **globale** (`-p default`) et dans le profil ;
+10. redemarre le conteneur et verifie le profil.
 
 Options :
 
@@ -173,9 +175,9 @@ dashboard, mais **pas** la config lue par le gateway `default`. Les reglages
 Le dashboard du conteneur ecoute sur `9121`, publie sur `19120` :
 
 - `http://<serveur>:19120` -> redirection 302 vers l'authentification.
-- L'authentification est le `dashboard.basic_auth` existant, copie depuis la config
-  globale du conteneur dans la config du profil `ecom-builder` (le dashboard tourne
-  en mode `--isolated`).
+- L'authentification est le `dashboard.basic_auth` existant, copie automatiquement
+  par le script depuis la config globale du conteneur dans la config du profil
+  `ecom-builder` (le dashboard tourne en mode `--isolated`).
 - Le port `19119` mappe `9120` (webapp du gateway) ; il peut retourner 503 tant que la
   webapp n'est pas active. Le dashboard d'administration est `19120`.
 
@@ -231,9 +233,10 @@ L'ancien profil conteneur est sauvegarde dans
   sont montes pour les fichiers XDG.
 - **`git ls-remote` : No user exists for uid 1000** : l'image doit creer l'utilisateur
   `hermes` UID 1000 / GID 100 (le Dockerfile le fait).
-- **Dashboard : no auth providers** : copier `dashboard.basic_auth` (username,
-  password_hash, secret) dans la config du profil `ecom-builder`, car le dashboard
-  tourne en `--isolated`.
+- **Dashboard : no auth providers** : le script copie normalement
+  `dashboard.basic_auth` (username, password_hash, secret) depuis la config globale
+  vers le profil `ecom-builder`. Si le bloc manque, le copier manuellement ; le
+  dashboard tourne en `--isolated`.
 - **Second bot Telegram** : supprimer les lignes `TELEGRAM_*` du `.env` du conteneur
   et desactiver `platforms.telegram.enabled`. Le gateway doit demarrer sans plateforme
   de messagerie.
