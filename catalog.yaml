@@ -1,9 +1,13 @@
+# Deploiement recommande : conteneur hermes-team. Le profil 12-ecom-builder est
+# importe avec son historique et sa memoire et devient l'orchestrateur unique.
+# Voir deploy/container-orchestrator/ et docs/DOCKER-DEPLOYMENT.md.
 version: 1
 name: ecom-profile
 description: Profils Hermes complets pour une boutique e-commerce en dropshipping
-board: boutique
+board: vela-market
 
 profiles:
+  # Orchestrateur unique dans le conteneur hermes-team.
   - name: ecom-builder
     dir: profiles/12-ecom-builder
     model: deepseek-flash
@@ -18,7 +22,7 @@ profiles:
     dir: profiles/01-product-scout
     model: openrouter/deepseek/deepseek-v4-flash
     phase: 1
-    depends_on: [orchestrator]
+    depends_on: [ecom-builder]
   - name: supplier-scout
     dir: profiles/02-supplier-scout
     model: openrouter/deepseek/deepseek-v4-flash
@@ -43,7 +47,7 @@ profiles:
     dir: profiles/06-storefront-engineer
     model: openrouter/anthropic/claude-sonnet-5-5
     phase: 2
-    depends_on: [orchestrator]
+    depends_on: [ecom-builder]
   - name: storefront-qa
     dir: profiles/07-storefront-qa
     model: openrouter/anthropic/claude-sonnet-5-5

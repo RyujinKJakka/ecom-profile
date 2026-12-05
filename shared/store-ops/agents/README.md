@@ -12,7 +12,7 @@ l'equipe, le meme volume est monte au meme chemin relatif.
 | `PROJECT-STATE.md` | Etat courant : phase, version deployee, blocages, prochaines etapes | ecom-builder |
 | `CHAT.md` | Fil de discussion general, append-only | tous |
 | `threads/<sujet>.md` | Fil long par sujet | tous |
-| `kanban-remote.sh` | Pont Kanban hote -> conteneur (sur l'hote uniquement) | ecom-builder |
+| `kanban-remote.sh` | Pont d'inspection/secours hote -> conteneur (pas le chemin normal) | ecom-builder |
 
 ## Regles
 
@@ -24,6 +24,8 @@ l'equipe, le meme volume est monte au meme chemin relatif.
 5. Jamais de secret, cle API, token ou donnee personnelle dans le fil.
 6. Les decisions structurantes vont dans `decisions/` et, si elles touchent le site,
    dans `docs/DECISIONS.md` du depot `ecom-builder` via PR.
+7. Le controle est dans le conteneur `hermes-team` : l'hote ne cree pas de cartes
+   et ne modifie pas la configuration Hermes.
 
 ## Format d'une entree
 
@@ -38,7 +40,8 @@ l'equipe, le meme volume est monte au meme chemin relatif.
 
 ## Chemins
 
-- Hote `ecom-builder` : `~/store-ops/agents/`
-- Conteneur equipe : `~/store-ops/agents/` (volume hote monte)
+- Conteneur (principal) : `/home/hermes/store-ops/agents/`
+- Hote (inspection/secours) : `/home/s/store-ops/agents/`
 
-Le lead lit le fil avant chaque lot et met a jour `PROJECT-STATE.md` apres chaque lot.
+Le lead dans le conteneur lit le fil avant chaque lot et met a jour `PROJECT-STATE.md`
+apres chaque lot.

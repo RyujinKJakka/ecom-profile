@@ -2,7 +2,10 @@ name: hermes-team
 
 services:
   hermes-team:
-    image: python:3.14-slim
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hermes-team-base:local
     container_name: hermes-team
     restart: unless-stopped
     init: true
@@ -13,22 +16,40 @@ services:
       HERMES_HOME: /home/hermes/.hermes
       HOME: /home/hermes
       PATH: "/home/hermes/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ECOM_SECRETS_DIR: /home/hermes/secrets
+      ECOM_SITE_DIR: /home/hermes/ecom-builder
     volumes:
-      # Configuration Hermes isolee du conteneur, visible sur l'hote dans ./config.
+      # Configuration Hermes isolee du conteneur.
       # Ne jamais monter /home/s/.hermes ici.
       - ./config:/home/hermes/.hermes
       # Lanceur/caches du conteneur, separes de la configuration.
       - ./local:/home/hermes/.local
-      # Espace partage de collaboration (donnees/chat), pas de configuration Hermes.
+      # Espace partage de collaboration (donnees/chat), pas de configuration.
       - /home/s/store-ops:/home/hermes/store-ops
-      # Depot du site en lecture seule : l'ecriture reste au lead hote.
-      - /home/s/projects/ecom-builder:/home/hermes/ecom-builder:ro
+      # Depot du site en ecriture : le conteneur est le seul centre de gestion.
+      - /home/s/projects/ecom-builder:/home/hermes/ecom-builder
+      # Secrets Cloudflare/CJ/site-auth et cle SSH : copies hors depot, lecture seule.
+      - ./secrets:/home/hermes/secrets:ro
+      - ./ssh:/home/hermes/.ssh:ro
+      # Dependances et caches du conteneur, separes de ceux de l'hote.
+      - ./node_modules:/home/hermes/ecom-builder/node_modules
+      - ./cache/astro:/home/hermes/ecom-builder/.astro
+      - ./cache/wrangler:/home/hermes/ecom-builder/.wrangler
+      # Caches et config XDG du conteneur (evite les fichiers root de l'image).
+      - ./cache/npm:/home/hermes/.npm
+      - ./cache/config:/home/hermes/.config
+      - ./cache/xdg:/home/hermes/.cache
+    ports:
+      # Hote 19119 -> conteneur 9120 (webapp du gateway).
+      - "19119:9120"
+      # Hote 19120 -> conteneur 9121 (dashboard d'admin).
+      - "19120:9121"
     command:
       - /bin/bash
       - -lc
-      - "exec /home/hermes/.local/bin/hermes gateway run"
+      - "/home/hermes/.local/bin/hermes -p ecom-builder dashboard --host 0.0.0.0 --port 9121 --no-open --skip-build --isolated > /home/hermes/.hermes/logs/dashboard.log 2>&1 & exec /home/hermes/.local/bin/hermes -p default gateway run"
     healthcheck:
-      test: ["CMD-SHELL", "/home/hermes/.local/bin/hermes gateway status >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "/home/hermes/.local/bin/hermes -p default gateway status >/dev/null 2>&1"]
       interval: 60s
       timeout: 10s
       retries: 3

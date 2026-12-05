@@ -43,6 +43,14 @@ audio_cache/
 document_cache/
 browser_screenshots/
 
+# Deploiement conteneur : secrets et cle SSH hors git
+deploy/secrets/
+deploy/ssh/
+deploy/backups/
+deploy/node_modules/
+deploy/cache/
+*.tar.gz
+
 # Systeme
 .DS_Store
 __pycache__/

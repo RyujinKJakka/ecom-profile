@@ -1,0 +1,96 @@
+# Overrides appliques au profil ecom-builder importe dans hermes-team.
+# Le script apply_overrides.py fusionne ce fichier dans profiles/ecom-builder/config.yaml.
+model:
+  default: deepseek-flash
+  provider: deepseek
+  base_url: https://api.deepseek.com/v1
+  api_mode: chat_completions
+
+_config_version: 53
+timezone: "Europe/Brussels"
+
+terminal:
+  backend: local
+  cwd: /home/hermes/ecom-builder
+  timeout: 600
+
+web:
+  backend: ddgs
+  use_gateway: false
+
+agent:
+  clarify_timeout: 90
+  disabled_toolsets:
+    - delegation
+    - browser
+    - image_gen
+    - tts
+    - video
+    - video_gen
+    - computer_use
+    - discord
+    - discord_admin
+    - catalog
+    - project
+    - desktop_ui
+
+platform_toolsets:
+  cli:
+    - kanban
+    - terminal
+    - file
+    - memory
+    - skills
+    - session_search
+    - todo
+    - clarify
+    - cronjob
+    - connections
+    - web
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  memory_char_limit: 6000
+  user_char_limit: 4000
+
+approvals:
+  mode: smart
+  denial_breaker_threshold: 3
+  deny:
+    - "*rm -rf*"
+    - "git push --force*"
+    - "*DROP TABLE*"
+    - "*TRUNCATE TABLE*"
+    - "*nixos-rebuild*"
+    - "*chmod 777*"
+    - "*sudo *"
+  smart_policy: |
+    Tu es l'orchestrateur unique Vela Market dans le conteneur hermes-team.
+    Tu peux lire et ecrire le depot /home/hermes/ecom-builder et ~/store-ops.
+    REFUSE la lecture ou l'affichage d'un secret, d'un .env ou de /home/hermes/secrets.
+    REFUSE toute commande qui modifie /home/s/.hermes ou l'installation Hermes de l'hote.
+    REFUSE tout deploiement production non demande explicitement par l'humain.
+    REFUSE toute commande sudo, systemd, nixos-rebuild ou destructive.
+    APPROUVE les commandes de build, test, lint, git local, lecture de fichiers et appels web.
+    ESCALADE toute action qui touche a l'argent, a la production ou a la conformite.
+
+security:
+  redact_secrets: true
+session_reset:
+  mode: none
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
+    offer_version: 2
+
+checkpoints:
+  enabled: true
+  max_snapshots: 20
+
+worktrees:
+  archive_dirty: true
+  archive_max_file_mb: 50
+  archive_retention_days: 30
+  max_total_gb: 0

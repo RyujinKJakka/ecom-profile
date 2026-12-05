@@ -1,0 +1,11 @@
+config/
+local/
+legacy/
+secrets/
+ssh/
+node_modules/
+cache/
+*.tar.gz
+*.tar
+*.bak
+*.bak.*
